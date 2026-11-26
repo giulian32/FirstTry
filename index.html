@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <title>DEVICE_INSPECTOR // Local Diagnostics</title>
+  <link rel="stylesheet" href="/style.css"><script src="/script.js" defer></script>
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas><div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar"><a class="wordmark" href="/"> <span class="mark">[DI]</span> DEVICE_INSPECTOR</a><div class="session"><span class="pulse"></span> LOCAL SESSION / <span id="sessionState">AUTO SCAN</span></div></header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="tiny-square"></span> BROWSER-BASED DIAGNOSTICS / CONSENT FIRST</div>
+      <h1>DEVICE<span class="accent">_</span><br>INSPECTOR<span class="cursor">_</span></h1>
+      <p class="lead">Sieh, welche technischen Informationen dein Browser dieser Website bereitstellt.</p>
+      <div class="privacy-note"><span class="lock">◆</span><div><strong>LOCAL BY DESIGN</strong><p>Der Scan startet automatisch. Lokale Ergebnisse bleiben in deinem Browser, bis du optional zustimmst, einen Bericht an den Betreiber zu senden. Es werden keine Daten heimlich übertragen.</p></div></div>
+      <div class="actions"><span class="hint"><span class="pulse"></span> AUTO SCAN ENABLED / OPTIONAL REPORT SHARING</span></div>
+    </section>
+    <section id="scanProgress" class="progress-panel"><div class="progress-head"><span id="scanStatus">INITIALIZING LOCAL SCAN...</span><span id="progressPercent">00%</span></div><div class="progress-track"><div id="progressBar"></div></div><div id="scanLog" class="scan-log" aria-live="polite"></div></section>
+    <section id="results" class="results hidden">
+      <div class="results-heading"><div><div class="eyebrow"><span class="tiny-square"></span> DIAGNOSTIC REPORT</div><h2>SCAN RESULTS</h2></div><div class="complete-status"><span class="pulse"></span> SCAN COMPLETED // LOCAL</div></div>
+      <div class="report-meta"><span>REPORT: <b>IN-MEMORY</b></span><span>DATA ORIGIN: <b>BROWSER APIS</b></span></div>
+      <div id="resultSections"></div>
+      <section class="permission-tools"><div class="section-title"><span class="section-index">OPTIONAL</span><h3>EXTRA CHECKS</h3></div>
+        <p>Standort und öffentliche IP werden nur auf ausdrückliche Aktion angefragt. Die IP-Abfrage kontaktiert einen externen Dienst.</p>
+        <div class="optional-actions"><button id="locationButton" class="secondary-button">REQUEST LOCATION PERMISSION</button><button id="ipButton" class="secondary-button">CHECK PUBLIC IP <span class="external-tag">EXTERNAL</span></button></div><div id="optionalOutput" class="optional-output" aria-live="polite">No optional checks requested.</div>
+      </section>
+      <section class="permission-tools"><div class="section-title"><span class="section-index">SHARING</span><h3>OPTIONAL REPORT TO OPERATOR</h3></div>
+        <p>Wenn du zustimmst, werden die angezeigten technischen Scan-Ergebnisse und – falls ermittelt – die öffentliche IP an den Betreiber übermittelt. Der Betreiber kann den Bericht speichern und eine Telegram-Benachrichtigung erhalten. Teile keine Daten, die du nicht senden möchtest.</p>
+        <label class="consent"><input type="checkbox" id="shareConsent"> Ich stimme zu, meinen aktuellen Scan-Bericht an den Betreiber zu senden und gemäß der veröffentlichten Datenschutzerklärung zeitlich begrenzt speichern zu lassen.</label>
+        <button id="sendReportButton" class="primary-button" disabled>SEND REPORT TO OPERATOR</button><div id="shareOutput" class="optional-output" aria-live="polite">No report has been sent.</div>
+      </section>
+      <div class="bottom-actions"><button id="exportButton" class="secondary-button">↓ EXPORT REPORT .TXT</button><button id="rescanButton" class="primary-button">↻ RESCAN</button></div>
+      <p class="footnote">Browser können Informationen einschränken oder verallgemeinern. Nicht unterstützte Werte werden nicht erfunden. Öffentliche IP und Standort sind optionale, separate Prüfungen.</p>
+    </section>
+  </main>
+  <footer><span>DEVICE_INSPECTOR <span class="accent">v1.1</span></span><span>CONSENT FIRST / NO TRACKING / LIMITED RETENTION</span></footer>
+</body></html>
